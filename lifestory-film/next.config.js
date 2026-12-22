@@ -4,6 +4,16 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: '/blog/wedding-videography-packages-california',
+        destination: '/blog/best-wedding-videography-packages-california',
+        permanent: true,
+      },
+      {
+        source: '/blog/wedding-videography-packages-california-cost',
+        destination: '/blog/best-wedding-videography-packages-california',
+        permanent: true,
+      },
+      {
         source: '/nigerian-wedding-videographer',
         destination: '/african-wedding-videographer',
         permanent: true,
