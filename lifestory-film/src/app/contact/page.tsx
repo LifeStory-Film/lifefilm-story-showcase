@@ -14,6 +14,7 @@ export default function ContactPage() {
     <main className="min-h-screen" style={{ backgroundColor: 'var(--t-bg-primary)', color: 'var(--t-text-primary)' }}>
       <Navigation />
       <div className="pt-24">
+        <h1 className="sr-only">Contact LifeStory.Film: Wedding Photography and Videography</h1>
         <ContactSection />
       </div>
       <Footer />

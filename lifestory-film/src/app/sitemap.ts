@@ -13,7 +13,6 @@ const LANDING_SLUGS = [
   'african-wedding-videographer',
   'armenian-wedding-videographer',
   'filipino-wedding-videographer',
-  'indian-wedding-videographer',
   'pelican-hill-wedding-videographer',
   'malibu-wedding-videographer',
   'four-seasons-wedding-videographer',

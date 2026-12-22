@@ -33,7 +33,7 @@ const faqSchema = {
       "name": "Do you offer payment plans?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes! We offer flexible payment plans to make our services accessible. Typically, we require a 25% deposit to secure your date, with the remaining balance due 30 days before your wedding. We can also arrange custom payment schedules based on your needs."
+        "text": "Yes! We offer flexible payment plans to make our services accessible. A 50% non-refundable deposit secures your date, with the remaining balance due 30 days before your wedding. We can also arrange custom payment schedules based on your needs."
       }
     },
     {
@@ -73,7 +73,7 @@ const faqSchema = {
       "name": "What's your cancellation policy?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "We understand that circumstances can change. Cancellations made more than 90 days before your wedding receive a full refund minus a $500 processing fee. Cancellations within 90 days retain the deposit. We're happy to discuss rescheduling options if your plans change due to unforeseen circumstances."
+        "text": "We understand that plans can change. If you need to postpone, we're happy to move your booking to a new date based on availability. The 50% deposit is non-refundable in all cases. If you cancel 2 months or more before your wedding day, any payments made beyond the deposit are refunded. Cancellations within 2 months of the wedding are non-refundable, because we turn away other couples to hold your date. We recommend wedding insurance for additional peace of mind."
       }
     },
     {
@@ -129,7 +129,7 @@ const faqSchema = {
       "name": "How do we receive our final films?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "All films are delivered via a private online gallery where you can watch, download, and share your videos. Higher tier packages also include a premium USB drive with all files. The online gallery remains active for 2 years, and we maintain archive copies for your peace of mind."
+        "text": "All films are delivered via a private online gallery where you can watch, download, and share your videos. The online gallery remains active for 2 years, and we maintain archive copies for your peace of mind."
       }
     },
     {

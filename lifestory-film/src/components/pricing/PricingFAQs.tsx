@@ -37,7 +37,7 @@ const FAQS: FAQ[] = [
   },
   {
     question: "When will we receive our photos and videos?",
-    answer: "Teaser photos are delivered within 48 hours for packages that include them. Full photography galleries are typically delivered within 4-6 weeks. Wedding films are completed within 6-8 weeks for standard packages, and 4-6 weeks for premium packages. Rush delivery options are available upon request.",
+    answer: "Full photography galleries are typically delivered within 4-6 weeks. Wedding films are completed within 6-8 weeks for standard packages, and 4-6 weeks for premium packages. Rush delivery options are available upon request.",
     category: 'deliverables'
   },
   {
@@ -62,7 +62,7 @@ const FAQS: FAQ[] = [
   },
   {
     question: "What is your cancellation and rescheduling policy?",
-    answer: "We understand that plans can change. If you decide to postpone your wedding, we're happy to reschedule and secure a new date for you based on availability. If you need to cancel 2 months or more before your wedding day, the 50% deposit is non-refundable, but the remaining balance will be refunded if already paid. We recommend wedding insurance for additional peace of mind.",
+    answer: "We understand that plans can change. If you need to postpone, we're happy to move your booking to a new date based on availability. The 50% deposit is non-refundable in all cases. If you cancel 2 months or more before your wedding day, any payments made beyond the deposit are refunded. Cancellations within 2 months of the wedding are non-refundable, because we turn away other couples to hold your date. We recommend wedding insurance for additional peace of mind.",
     category: 'booking'
   },
   {

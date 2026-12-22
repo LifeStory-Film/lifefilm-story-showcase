@@ -10,6 +10,7 @@ interface ContactFormData {
   phone: string
   weddingDate: string
   venue: string
+  heardFrom?: string
   message: string
   website?: string // honeypot
 }
@@ -62,6 +63,7 @@ export async function POST(request: NextRequest) {
             <table style="width: 100%; border-collapse: collapse;">
               <tr><td style="padding: 8px 0; color: #666; width: 140px;">Date</td><td style="padding: 8px 0;">${data.weddingDate || '—'}</td></tr>
               <tr><td style="padding: 8px 0; color: #666;">Venue</td><td style="padding: 8px 0;">${data.venue || '—'}</td></tr>
+              <tr><td style="padding: 8px 0; color: #666;">Heard about us</td><td style="padding: 8px 0;">${["Google search", "Instagram", "Venue or planner", "Friend or family", "The Knot / WeddingWire", "Other"].includes(data.heardFrom || '') ? data.heardFrom : '—'}</td></tr>
             </table>
 
             <hr style="border: none; border-top: 1px solid #e5e5e5; margin: 24px 0;" />

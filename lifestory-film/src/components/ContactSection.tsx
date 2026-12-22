@@ -17,6 +17,7 @@ interface FormData {
   phone: string
   weddingDate: string
   venue: string
+  heardFrom: string
   message: string
   website: string // honeypot
 }
@@ -33,6 +34,7 @@ export function ContactSection() {
     phone: '',
     weddingDate: '',
     venue: '',
+    heardFrom: '',
     message: '',
     website: ''
   })
@@ -109,6 +111,7 @@ export function ContactSection() {
         phone: '',
         weddingDate: '',
         venue: '',
+        heardFrom: '',
         message: '',
         website: ''
       })
@@ -308,6 +311,24 @@ export function ContactSection() {
                       />
                     </div>
                   </div>
+                </div>
+
+                <div className="mb-6">
+                  <select
+                    aria-label="How did you hear about us?"
+                    value={formData.heardFrom}
+                    onChange={(e) => handleInputChange('heardFrom', e.target.value)}
+                    style={{ colorScheme: 'dark' }}
+                    className="w-full bg-transparent border border-zinc-700 rounded-lg px-4 py-3 text-white/65 placeholder-gray-400 focus:border-[#BFA181] focus:outline-none transition-colors"
+                  >
+                    <option value="" className="bg-zinc-900 text-white">How did you hear about us?</option>
+                    <option value="Google search" className="bg-zinc-900 text-white">Google search</option>
+                    <option value="Instagram" className="bg-zinc-900 text-white">Instagram</option>
+                    <option value="Venue or planner" className="bg-zinc-900 text-white">Venue or planner</option>
+                    <option value="Friend or family" className="bg-zinc-900 text-white">Friend or family</option>
+                    <option value="The Knot / WeddingWire" className="bg-zinc-900 text-white">The Knot / WeddingWire</option>
+                    <option value="Other" className="bg-zinc-900 text-white">Other</option>
+                  </select>
                 </div>
 
                 {/* Vision Group */}

@@ -50,9 +50,9 @@ const COMBO_PACKAGES: Package[] = [
       "300+ edited photos",
       "3-4 min feature film",
       "Color correction",
+      "Professional cinema cameras",
       "Music license",
       "Online gallery",
-      "USB drive delivery",
       "6-8 week delivery"
     ],
     popular: false
@@ -67,14 +67,12 @@ const COMBO_PACKAGES: Package[] = [
     description: "Our most popular package with dual teams for comprehensive coverage.",
     features: [
       "600+ edited photos",
-      "Teaser photos (48 hours)",
       "3-5 min highlight film",
       "Color correction",
       "Music license",
       "Ceremony & speeches edit",
       "Professional cinema cameras",
       "Online gallery",
-      "Premium USB drive",
       "4-6 week delivery"
     ],
     popular: true
@@ -124,7 +122,6 @@ const PHOTO_PACKAGES: Package[] = [
     description: "Our most popular package with dual photographer coverage.",
     features: [
       "600+ edited photos",
-      "Teaser photos (48 hours)",
       "Online gallery",
       "Color correction",
       "Personal printing rights"
@@ -145,6 +142,7 @@ const VIDEO_PACKAGES: Package[] = [
     features: [
       "3-4 min highlight film",
       "Color correction",
+      "Professional cinema cameras",
       "Music license",
       "Online delivery"
     ],

@@ -1,4 +1,4 @@
-import { redirect } from 'next/navigation'
+import { permanentRedirect } from 'next/navigation'
 
 export function generateMetadata() {
   return {
@@ -7,5 +7,5 @@ export function generateMetadata() {
 }
 
 export default function IndianWeddingVideographer() {
-  redirect('/south-asian-wedding-videographer')
+  permanentRedirect('/south-asian-wedding-videographer')
 }

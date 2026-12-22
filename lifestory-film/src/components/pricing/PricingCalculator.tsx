@@ -33,9 +33,9 @@ const BASE_PACKAGES: Package[] = [
       '300+ edited photos',
       '3-4 min feature film',
       'Color correction',
+      'Professional cinema cameras',
       'Music license',
       'Online gallery',
-      'USB drive delivery',
       '6-8 week delivery'
     ]
   },
@@ -47,14 +47,12 @@ const BASE_PACKAGES: Package[] = [
     team: '2 photographers + 2 videographers',
     features: [
       '600+ edited photos',
-      'Teaser photos (48 hours)',
-      '5-6 min feature film',
+      '3-5 min highlight film',
       'Color correction',
       'Music license',
       'Ceremony & speeches edit',
       'Professional cinema cameras',
       'Online gallery',
-      'Premium USB drive',
       '4-6 week delivery'
     ]
   }
