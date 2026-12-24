@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { PrimaryCTA } from '../PrimaryCTA'
+import { BUSY_MONTH_NOTE, busyMonthFee } from '@/lib/season'
 
 interface Package {
   id: string
@@ -231,6 +232,7 @@ export function PricingPackages() {
     if (selectedDate && isWeekendDate) {
       price += Math.round(basePrice * 0.1)
     }
+    price += busyMonthFee(selectedDate)
     return price
   }
 
@@ -415,6 +417,8 @@ export function PricingPackages() {
                 </select>
               </div>
             </div>
+
+            <p className="mt-4 text-sm text-[#EAE7DD] text-center">{BUSY_MONTH_NOTE}</p>
 
             {isWeekendDate && selectedDate && (
               <div className="mt-4 p-4 bg-[#BFA181]/10 rounded-lg">

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { PrimaryCTA } from './PrimaryCTA'
+import { BUSY_MONTH_NOTE, busyMonthFee } from '@/lib/season'
 
 interface Package {
   id: string
@@ -190,7 +191,6 @@ export function PackagesSection() {
   const [selectedLocation, setSelectedLocation] = useState('local')
   const [selectedFeatures, setSelectedFeatures] = useState<string[]>([])
   const [selectedPackage, setSelectedPackage] = useState<string>('')
-  const [pricingFactors, setPricingFactors] = useState<string[]>([])
 
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat('en-US', {
@@ -212,51 +212,13 @@ export function PackagesSection() {
     }
   }
 
+  // Date-based percentages were stored during render: that crashed the page on Monday to Thursday
+  // dates from May to October, and they never changed the price shown. Only the May/September fee applies.
+  const pricingFactors: string[] = []
+
   const calculateDynamicPrice = (basePrice: number) => {
-    let finalPrice = basePrice
-
-    // Apply location factor
-    const locationFactor = PRICING_FACTORS.find(f => f.id === selectedLocation)
-    if (locationFactor) {
-      finalPrice *= locationFactor.multiplier
-    }
-
-    // Apply date-based factors
-    if (selectedDate) {
-      const date = new Date(selectedDate)
-      const month = date.getMonth() + 1
-      const dayOfWeek = date.getDay()
-
-      // Peak season (May-October)
-      if (month >= 5 && month <= 10) {
-        const peakFactor = PRICING_FACTORS.find(f => f.id === 'peak-season')
-        if (peakFactor && !pricingFactors.includes('peak-season')) {
-          setPricingFactors(prev => [...prev.filter(f => f !== 'weekday'), 'peak-season'])
-          finalPrice *= peakFactor.multiplier
-        }
-      }
-
-      // Weekday discount (Monday-Thursday)
-      if (dayOfWeek >= 1 && dayOfWeek <= 4) {
-        const weekdayFactor = PRICING_FACTORS.find(f => f.id === 'weekday')
-        if (weekdayFactor && !pricingFactors.includes('weekday')) {
-          setPricingFactors(prev => [...prev.filter(f => f !== 'peak-season'), 'weekday'])
-          finalPrice *= weekdayFactor.multiplier
-        }
-      }
-
-      // Last minute booking
-      const daysDiff = Math.ceil((date.getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24))
-      if (daysDiff < 60 && daysDiff > 0) {
-        const lastMinuteFactor = PRICING_FACTORS.find(f => f.id === 'last-minute')
-        if (lastMinuteFactor && !pricingFactors.includes('last-minute')) {
-          setPricingFactors(prev => [...prev, 'last-minute'])
-          finalPrice *= lastMinuteFactor.multiplier
-        }
-      }
-    }
-
-    return Math.round(finalPrice)
+    const location = PRICING_FACTORS.find(f => f.id === selectedLocation)
+    return Math.round(basePrice * (location?.multiplier ?? 1)) + busyMonthFee(selectedDate)
   }
 
   const calculateCustomPrice = () => {
@@ -431,6 +393,8 @@ export function PackagesSection() {
                 </select>
               </div>
             </div>
+
+            <p className="mt-4 text-sm text-[#EAE7DD] text-center">{BUSY_MONTH_NOTE}</p>
 
             {pricingFactors.length > 0 && (
               <div className="mt-4 p-4 bg-[#BFA181]/10 rounded-lg">

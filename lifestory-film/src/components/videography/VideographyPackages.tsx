@@ -1,6 +1,7 @@
 'use client'
 
 import { AnimatedSection } from '../AnimatedSection'
+import { BUSY_MONTH_NOTE } from '@/lib/season'
 
 export function VideographyPackages() {
   return (
@@ -18,7 +19,7 @@ export function VideographyPackages() {
           </h2>
           <p className="text-xl text-gray-300 font-light mb-10">
             Every package includes professional editing, color correction, and online delivery.
-            Pricing varies by date, location, and coverage hours.
+            Pricing varies by date, location, and coverage hours. {BUSY_MONTH_NOTE}
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
             <a

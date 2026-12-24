@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { PrimaryCTA } from '../PrimaryCTA'
+import { BUSY_MONTH_NOTE, busyMonthFee } from '@/lib/season'
 
 interface AddOn {
   id: string
@@ -103,12 +104,13 @@ export function PricingCalculator() {
 
   const weekendPremium = isWeekend ? Math.round(selectedPackage.basePrice * 0.1) : 0
   const locationSurcharge = selectedLocation === 'bay-area' ? 1000 : 0
-  const packageDisplayPrice = selectedPackage.basePrice + weekendPremium + locationSurcharge
+  const packageDisplayPrice = selectedPackage.basePrice + weekendPremium + locationSurcharge + busyMonthFee(selectedDate)
 
   const getDisplayPrice = (basePrice: number) => {
     let price = basePrice
     if (selectedLocation === 'bay-area') price += 1000
     if (isWeekend) price += Math.round(basePrice * 0.1)
+    price += busyMonthFee(selectedDate)
     return price
   }
   const addOnTotal = selectedAddOns.reduce((total, addOnId) => {
@@ -159,7 +161,7 @@ export function PricingCalculator() {
               <div className="flex items-center justify-between p-4 rounded-xl border-2 border-[#BFA181]/30 bg-[#211f1c]/30">
                 <div>
                   <div className="text-white font-medium">Wedding Date</div>
-                  <div className="text-sm text-white/50">Weekend dates (Fri/Sat/Sun) include a 10% premium</div>
+                  <div className="text-sm text-white/50">Weekend dates (Fri/Sat/Sun) include a 10% premium. {BUSY_MONTH_NOTE}</div>
                 </div>
                 <input
                   type="date"
